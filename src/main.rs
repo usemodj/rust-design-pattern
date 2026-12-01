@@ -1424,6 +1424,7 @@ fn layout(active: Option<&str>, title: &str, content: Markup) -> Html<String> {
                 script { (PreEscaped(NAV_SCRIPT)) }
                 script { (PreEscaped(include_str!("code-tools.js"))) }
                 script { (PreEscaped(include_str!("toc.js"))) }
+                script { (PreEscaped(include_str!("track.js"))) }
                 script { (PreEscaped(include_str!("highlight.js"))) }
             }
         }
