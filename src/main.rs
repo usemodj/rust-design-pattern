@@ -891,6 +891,20 @@ h3 { font-size: 19px; margin-top: 28px; }
 .card:hover { border-color: var(--accent); text-decoration: none; }
 .card strong { display: block; margin-bottom: 6px; }
 .card span { color: var(--muted); font-size: 14px; }
+.group-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.group-nav a { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; padding: 5px 13px; }
+.group-nav a:hover { border-color: var(--accent); text-decoration: none; }
+.group-nav small { color: var(--muted); margin-left: 5px; }
+.home-group { scroll-margin-top: 20px; }
+.home-group h3, .home-group h4 { align-items: baseline; display: flex; gap: 10px; }
+.home-group h3 { border-bottom: 1px solid var(--line); font-size: 23px; margin: 44px 0 6px; padding-bottom: 9px; }
+.home-group h4 { font-size: 17px; margin: 28px 0 4px; }
+.home-group h3 a, .home-group h4 a { color: var(--text); }
+.home-group h3 a:hover, .home-group h4 a:hover { color: var(--accent); text-decoration: none; }
+.group-count { color: var(--muted); font-size: 13px; font-weight: 500; }
+.group-summary { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.home-group .cards { margin: 16px 0 6px; }
+.home-group .home-group .group-summary { margin-top: 2px; }
 pre { background: var(--code); border: 1px solid var(--line); border-radius: 9px; overflow-x: auto; padding: 16px; }
 code { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: .9em; }
 :not(pre) > code { background: var(--panel-raised); border-radius: 4px; padding: 2px 5px; }
@@ -1169,16 +1183,55 @@ async fn cozysoft_logo() -> impl IntoResponse {
     )
 }
 
-async fn home() -> Html<String> {
-    let cards = PAGES.iter().map(|page| {
-        html! {
-            a.card href=(format!("/docs/{}", page.slug)) {
-                strong { (page.title) }
-                span { (page.summary) }
+fn page_by_slug(slug: &str) -> Option<&'static Page> {
+    PAGES.iter().find(|page| page.slug == slug)
+}
+
+fn leaf_count(item: &TocItem) -> usize {
+    if item.children.is_empty() {
+        1
+    } else {
+        item.children.iter().map(leaf_count).sum()
+    }
+}
+
+fn home_group(item: &TocItem, depth: usize) -> Markup {
+    let page = page_by_slug(item.slug);
+    let heading = html! {
+        a href=(format!("/docs/{}", item.slug)) { (item.title) }
+        span class="group-count" { (leaf_count(item)) "개 문서" }
+    };
+
+    html! {
+        section class="home-group" id=(format!("group-{}", item.slug)) {
+            @if depth == 0 {
+                h3 { (heading) }
+            } @else {
+                h4 { (heading) }
+            }
+            @if let Some(page) = page {
+                p class="group-summary" { (page.summary) }
+            }
+            @if item.children.iter().any(|child| child.children.is_empty()) {
+                div class="cards" {
+                    @for child in item.children.iter().filter(|child| child.children.is_empty()) {
+                        @if let Some(page) = page_by_slug(child.slug) {
+                            a.card href=(format!("/docs/{}", page.slug)) {
+                                strong { (page.title) }
+                                span { (page.summary) }
+                            }
+                        }
+                    }
+                }
+            }
+            @for child in item.children.iter().filter(|child| !child.children.is_empty()) {
+                (home_group(child, depth + 1))
             }
         }
-    });
+    }
+}
 
+async fn home() -> Html<String> {
     let content = html! {
         div class="eyebrow" { "RUST DESIGN PATTERNS · 한국어" }
         h1 { "Rust 디자인 패턴" }
@@ -1192,7 +1245,14 @@ async fn home() -> Html<String> {
             "."
         }
         h2 { "문서 둘러보기" }
-        div class="cards" { @for card in cards { (card) } }
+        nav class="group-nav" aria-label="문서 분류" {
+            @for group in TOC {
+                a href=(format!("#group-{}", group.slug)) {
+                    (group.title) small { (leaf_count(group)) }
+                }
+            }
+        }
+        @for group in TOC { (home_group(group, 0)) }
         p class="page-meta" {
             "원작: rust-unofficial/patterns · "
             a href="https://github.com/rust-unofficial/patterns" { "MPL-2.0 라이선스 및 출처" }
