@@ -918,6 +918,94 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 @media (max-width: 360px) {
   .main-brand-logo img { height: auto; width: clamp(0px, calc(100vw - 190px), 130px); }
 }
+/* UI refresh */
+body { font-family: "Pretendard Variable", Pretendard, "Segoe UI", "Malgun Gothic", sans-serif; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+code, pre { word-break: normal; }
+code { font-family: "JetBrains Mono", "Cascadia Code", "D2Coding", Consolas, monospace; }
+main { padding-top: 96px; }
+.content { max-width: 800px; }
+h1, h2, h3, h4 { letter-spacing: -.02em; }
+h1 { font-weight: 750; }
+h2 { font-weight: 700; border-bottom: 0; position: relative; padding-bottom: 0; margin-top: 52px; }
+h2::after { content: ""; display: block; height: 1px; margin-top: 10px; background: linear-gradient(90deg, var(--accent), var(--line) 30%, var(--line)); }
+h3 { font-weight: 650; }
+article p, article li { line-height: 1.85; }
+article a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+article a:hover { text-decoration-color: var(--accent); }
+.lead { line-height: 1.75; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--accent); border-radius: 2px; }
+.notice { border-left: 3px solid var(--accent); }
+.cards { gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 4px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px #0003; }
+.card strong { font-size: 16px; line-height: 1.4; }
+.card span { line-height: 1.6; }
+.shell > aside { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.brand { font-size: 19px; }
+.nav a { line-height: 1.45; padding: 7px 10px; transition: background .15s, color .15s; }
+.nav a.active { position: relative; font-weight: 650; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); }
+.nav a.active::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 3px; background: var(--accent); }
+.toolbar-button { backdrop-filter: blur(8px); transition: border-color .15s, transform .15s; }
+.toolbar-button:hover { transform: translateY(-1px); }
+pre { border-radius: 12px; padding: 18px 20px; font-size: 14px; line-height: 1.7; box-shadow: inset 0 1px 0 #ffffff08; }
+pre code { font-size: 1em; background: none; padding: 0; }
+:not(pre) > code { border: 1px solid var(--line); font-size: .88em; }
+th { font-weight: 650; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--panel) 55%, transparent); }
+.page-nav-link { transition: transform .15s, border-color .15s; }
+.page-nav-link:hover { transform: translateY(-2px); }
+.page-nav-link strong { color: var(--accent); }
+.tok-comment { color: #7f8c9a; font-style: italic; }
+.tok-string { color: #a5d6a7; }
+.tok-keyword { color: #ff8fa3; }
+.tok-type { color: #7fd1ff; }
+.tok-function { color: #ffd479; }
+.tok-macro { color: #d7a8ff; }
+.tok-number { color: #ffb48a; }
+.tok-attr { color: #c0b5ff; }
+.tok-lifetime { color: #ff9ecb; }
+:root[data-theme="light"] .tok-comment, :root[data-theme="sepia"] .tok-comment { color: #6b7785; }
+:root[data-theme="light"] .tok-string, :root[data-theme="sepia"] .tok-string { color: #2a7a3a; }
+:root[data-theme="light"] .tok-keyword, :root[data-theme="sepia"] .tok-keyword { color: #c0264a; }
+:root[data-theme="light"] .tok-type, :root[data-theme="sepia"] .tok-type { color: #0b6aa8; }
+:root[data-theme="light"] .tok-function, :root[data-theme="sepia"] .tok-function { color: #96660a; }
+:root[data-theme="light"] .tok-macro, :root[data-theme="sepia"] .tok-macro { color: #7a3fb5; }
+:root[data-theme="light"] .tok-number, :root[data-theme="sepia"] .tok-number { color: #b5521a; }
+:root[data-theme="light"] .tok-attr, :root[data-theme="sepia"] .tok-attr { color: #5a4fb5; }
+:root[data-theme="light"] .tok-lifetime, :root[data-theme="sepia"] .tok-lifetime { color: #b52a7a; }
+@media (max-width: 760px) { main { padding-top: 72px; } h2 { margin-top: 40px; } }
+.code-block { margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--code); }
+.code-block pre { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.code-block-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px 6px 16px; background: var(--panel-raised); border-bottom: 1px solid var(--line); }
+.code-lang { color: var(--muted); font: 600 11px "JetBrains Mono", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.code-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.code-copy-status { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code-copy-button, .code-run-button { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; color: var(--text); cursor: pointer; font: 600 12px inherit; font-family: inherit; padding: 4px 10px; white-space: nowrap; transition: border-color .15s, color .15s; }
+.code-copy-button:hover, .code-run-button:hover { border-color: var(--accent); color: var(--accent); }
+.code-run-button { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
+.code-copy-button:focus-visible, .code-run-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 460px) { .code-copy-status { display: none; } }
+article h2, article h3 { scroll-margin-top: 90px; }
+.page-toc { display: none; }
+.page-toc-inline { margin: 22px 0; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.page-toc-inline summary { cursor: pointer; font-weight: 650; }
+.page-toc ol, .page-toc-inline ol { list-style: none; margin: 0; padding: 0; }
+.page-toc a, .page-toc-inline a { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.45; padding: 5px 10px; }
+.page-toc-inline a { padding: 6px 4px; }
+.page-toc-inline li { margin: 0; }
+.page-toc li { margin: 0; }
+.page-toc a { border-left: 2px solid var(--line); }
+.page-toc a:hover, .page-toc-inline a:hover { color: var(--text); text-decoration: none; }
+.page-toc a.active { border-left-color: var(--accent); color: var(--accent); font-weight: 650; }
+.toc-sub a { padding-left: 22px; }
+.page-toc-title { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+@media (min-width: 1200px) {
+  .page-toc-inline { display: none; }
+  body.has-toc main { padding-right: 260px; }
+  .page-toc { display: block; position: fixed; top: 96px; left: min(calc(50vw + 540px), calc(100vw - 234px)); width: 210px; max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; }
+  .shell.nav-hidden ~ .page-toc { left: min(calc(50vw + 380px), calc(100vw - 234px)); }
+}
 "#;
 
 const NAV_SCRIPT: &str = r##"
@@ -1258,6 +1346,8 @@ fn layout(active: Option<&str>, title: &str, content: Markup) -> Html<String> {
                 meta name="viewport" content="width=device-width, initial-scale=1";
                 meta name="theme-color" content="#101317";
                 title { (title) " · Rust 패턴 한국어 안내서" }
+                link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
+                link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap";
                 style { (PreEscaped(STYLE)) }
             }
             body {
@@ -1332,6 +1422,9 @@ fn layout(active: Option<&str>, title: &str, content: Markup) -> Html<String> {
                     }
                 }
                 script { (PreEscaped(NAV_SCRIPT)) }
+                script { (PreEscaped(include_str!("code-tools.js"))) }
+                script { (PreEscaped(include_str!("toc.js"))) }
+                script { (PreEscaped(include_str!("highlight.js"))) }
             }
         }
     };
