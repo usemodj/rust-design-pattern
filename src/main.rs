@@ -1014,8 +1014,12 @@ article h2, article h3 { scroll-margin-top: 90px; }
 .page-toc a.active { border-left-color: var(--accent); color: var(--accent); font-weight: 650; }
 .toc-sub a { padding-left: 22px; }
 .page-toc-title { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-@media (min-width: 1200px) {
+@media (min-width: 1000px) and (max-width: 1199px) {
   .page-toc-inline { display: none; }
+  body.has-toc main { padding-right: 200px; }
+  .page-toc { display: block; position: fixed; top: 96px; left: calc(100vw - 194px); width: 170px; max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (min-width: 1200px) {
   body.has-toc main { padding-right: 260px; }
   .page-toc { display: block; position: fixed; top: 96px; left: min(calc(50vw + 540px), calc(100vw - 234px)); width: 210px; max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; }
   .shell.nav-hidden ~ .page-toc { left: min(calc(50vw + 380px), calc(100vw - 234px)); }
